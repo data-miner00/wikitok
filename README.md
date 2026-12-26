@@ -40,3 +40,12 @@ docker-compose up -d
 ## Acknowledgements
 
 Special thanks to the respective authors of wikitok and arxivtok for the inspiration, and more importantly the Wikimedia foundation, for providing such an easy-to-use API endpoint to retrieve random pages from Wikipedia.
+
+## License
+
+Distributed under the WTFPL License. See LICENSE for more information.
+
+<br />
+<a href="http://www.wtfpl.net/">
+  <img src="http://www.wtfpl.net/wp-content/uploads/2012/12/wtfpl-badge-4.png" width="80" height="15" alt="WTFPL" />
+</a>
