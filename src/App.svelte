@@ -92,7 +92,7 @@
 />
 
 {#await execute()}
-  <span class="loader absolute top-1/2 left-1/2 block"></span>
+  <span class="loader fixed top-1/2 left-1/2 block"></span>
 {:then _}
   <Home randomPageResponses={stored} loadNewPages={execute} />
 {:catch error}
@@ -126,7 +126,7 @@
 
 <style>
   .loader {
-    transform: rotateZ(45deg) translate(-50%, -50%);
+    transform: translate(-50%, -50%) rotateZ(45deg);
     perspective: 1000px;
     border-radius: 50%;
     width: 48px;
