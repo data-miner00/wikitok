@@ -27,7 +27,6 @@
 
   let showHeartBurst = $state(false);
   let heartBurstId = $state(0);
-  let burstPosition = $state({ x: 0, y: 0 });
   let burstTimeoutId: ReturnType<typeof setTimeout>;
 
   function handleClick() {
@@ -56,8 +55,7 @@
     );
   }
 
-  function triggerHeartBurst(x: number, y: number) {
-    burstPosition = { x, y };
+  function triggerHeartBurst() {
     heartBurstId += 1;
     showHeartBurst = true;
 
@@ -68,7 +66,7 @@
   }
 
   function handleDoubleTapFavorite(event: MouseEvent) {
-    triggerHeartBurst(event.offsetX, event.offsetY);
+    triggerHeartBurst();
     handleFavorite(event);
   }
 
@@ -96,9 +94,7 @@
   {#if showHeartBurst}
     {#key heartBurstId}
       <div
-        class="pointer-events-none absolute z-10 text-white drop-shadow-lg"
-        style:left={`${burstPosition.x}px`}
-        style:top={`${burstPosition.y}px`}
+        class="pointer-events-none absolute inset-0 z-10 grid place-items-center text-white drop-shadow-lg"
       >
         <i class="bi bi-heart-fill heart-burst text-8xl"></i>
       </div>
@@ -157,25 +153,25 @@
 
 <style>
   .heart-burst {
-    transform: translate(-50%, -50%) scale(0);
+    transform: scale(0);
     animation: heart-burst 0.8s ease-out forwards;
   }
 
   @keyframes heart-burst {
     0% {
-      transform: translate(-50%, -50%) scale(0);
+      transform: scale(0);
       opacity: 0;
     }
     15% {
-      transform: translate(-50%, -50%) scale(1.2);
+      transform: scale(1.2);
       opacity: 1;
     }
     30% {
-      transform: translate(-50%, -50%) scale(1);
+      transform: scale(1);
       opacity: 1;
     }
     100% {
-      transform: translate(-50%, -50%) scale(1);
+      transform: scale(1);
       opacity: 0;
     }
   }
