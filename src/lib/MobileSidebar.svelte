@@ -48,7 +48,7 @@
   });
 
   onDestroy(() => {
-    window.addEventListener('click', onClickOutside);
+    window.removeEventListener('click', onClickOutside);
   });
 </script>
 
