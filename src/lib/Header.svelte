@@ -107,9 +107,9 @@
         <li>
           <a
             href={gitHubRepoUrl}
-            title="GitHub repository"
+            title={t(HEADER.GITHUB_REPOSITORY)}
             target="_blank"
-            aria-label="GitHub repository"
+            aria-label={t(HEADER.GITHUB_REPOSITORY)}
             rel="noopener noreferrer"
           >
             <i class="bi bi-github" aria-hidden="true"></i>
@@ -119,8 +119,8 @@
         <li>
           <button
             class="cursor-pointer outline-0"
-            title="Favorites"
-            aria-label="Favorites"
+            title={t(HEADER.FAVORITE)}
+            aria-label={t(HEADER.FAVORITE)}
             onclick={() => (isFavoriteDialogOpen = !isFavoriteDialogOpen)}
           >
             <i class="bi bi-heart" aria-hidden="true"></i>
@@ -130,8 +130,8 @@
         <li>
           <button
             class="cursor-pointer outline-0"
-            title="Past visits"
-            aria-label="Past visits"
+            title={t(HEADER.PAST_VISITS)}
+            aria-label={t(HEADER.PAST_VISITS)}
             onclick={() => (isHistoryDialogOpen = !isHistoryDialogOpen)}
           >
             <i class="bi bi-clock" aria-hidden="true"></i>
@@ -173,8 +173,8 @@
         <li class="relative">
           <button
             class="cursor-pointer outline-0"
-            title="Settings"
-            aria-label="Settings"
+            title={t(HEADER.SETTINGS)}
+            aria-label={t(HEADER.SETTINGS)}
             onclick={() => (isSettingsExpanded = !isSettingsExpanded)}
           >
             <i class="bi bi-gear" aria-hidden="true"></i>
