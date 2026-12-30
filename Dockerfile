@@ -1,4 +1,4 @@
-FROM node:23-slim AS build
+FROM node:26-slim AS build
 
 WORKDIR /app
 
