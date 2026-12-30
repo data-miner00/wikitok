@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { HEADER, t } from '$lib/i18n/translations.svelte';
+
   type Props = {
     wikiUrl: string;
     imageUrl: string;
@@ -55,7 +57,7 @@
       >
         <button
           class="mx-auto block cursor-pointer"
-          aria-label="Remove from list"
+          aria-label={t(HEADER.REMOVE_FROM_LIST)}
           onclick={onRemove}
         >
           <i class="bi bi-x-lg"></i>

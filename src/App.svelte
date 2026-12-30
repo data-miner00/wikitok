@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import { COMMON, HEADER, t } from '$lib/i18n/translations.svelte';
+
   import Header from './lib/Header.svelte';
   import Listover from './lib/Listover.svelte';
   import MobileSidebar from './lib/MobileSidebar.svelte';
@@ -102,13 +104,13 @@
     <div>
       <i class="bi bi-exclamation-diamond text-3xl"></i>
     </div>
-    <p>Something went wrong. Please refresh the web page.</p>
+    <p>{t(COMMON.ERROR)}</p>
     <p class="sr-only">{error.message}</p>
   </div>
 {/await}
 
 <Listover
-  dialogTitle="Favorites"
+  dialogTitle={t(HEADER.FAVORITE)}
   bind:isOpen={isFavoriteDialogOpen}
   wikiList={storedFavorites}
   queryStore={favoriteQuery}
@@ -117,7 +119,7 @@
 />
 
 <Listover
-  dialogTitle="History"
+  dialogTitle={t(HEADER.HISTORY)}
   bind:isOpen={isHistoryDialogOpen}
   wikiList={storedHistory}
   queryStore={historyQuery}

@@ -11,8 +11,8 @@
     localStoragePrefix,
     wikipediaUrl,
   } from './constants';
+  import { COMMON, HEADER, t } from './i18n/translations.svelte';
   import { type Language, languageMap } from './types';
-  import { HEADER, t } from './i18n/translations.svelte';
 
   type Props = {
     currentLanguage: Language;
@@ -80,7 +80,7 @@
     <a
       href="/"
       class="text-2xl font-semibold tracking-wider uppercase"
-      title="Home">Wikitok</a
+      title={t(COMMON.HOME)}>Wikitok</a
     >
     <span>{currentLanguage}</span>
   </div>
@@ -130,12 +130,12 @@
         <li>
           <button
             class="cursor-pointer outline-0"
-            title={t(HEADER.PAST_VISITS)}
-            aria-label={t(HEADER.PAST_VISITS)}
+            title={t(HEADER.HISTORY)}
+            aria-label={t(HEADER.HISTORY)}
             onclick={() => (isHistoryDialogOpen = !isHistoryDialogOpen)}
           >
             <i class="bi bi-clock" aria-hidden="true"></i>
-            <span class="sr-only">{t(HEADER.PAST_VISITS)}</span>
+            <span class="sr-only">{t(HEADER.HISTORY)}</span>
           </button>
         </li>
         <li class="relative">
@@ -143,12 +143,12 @@
             id="language-toggle"
             class="cursor-pointer"
             onclick={toggleLanguageMenu}
-            aria-label="Change language"
+            aria-label={t(COMMON.CHANGE_LANGUAGE)}
             aria-expanded={isLanguageMenuOpen}
             aria-controls="language-menu"
           >
             <i class="bi bi-translate" aria-hidden="true"></i>
-            <span class="sr-only">Change language</span>
+            <span class="sr-only">{t(COMMON.CHANGE_LANGUAGE)}</span>
           </button>
 
           {#if isLanguageMenuOpen}
@@ -217,7 +217,7 @@
     <button
       class="cursor-pointer text-2xl lg:hidden"
       onclick={() => (isMobileSidebarOpen = !isMobileSidebarOpen)}
-      aria-label="Toggle mobile menu"
+      aria-label={t(COMMON.TOGGLE_MENU)}
       aria-expanded={isMobileSidebarOpen}
       aria-controls="mobile-menu"
     >
@@ -227,7 +227,7 @@
     <button
       class="hidden cursor-pointer text-2xl text-white lg:block"
       onclick={() => (isMenuExpanded = !isMenuExpanded)}
-      aria-label="Toggle menu"
+      aria-label={t(COMMON.TOGGLE_MENU)}
       aria-expanded={isMenuExpanded}
       aria-controls="menu"
     >

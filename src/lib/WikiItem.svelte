@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { ITEM, t } from '$lib/i18n/translations.svelte';
+
   import type { WikiListItem } from './types';
 
   type Props = {
@@ -82,7 +84,7 @@
       navigator.clipboard.writeText(content);
     }
 
-    alert('Link successfully copied to clipboard');
+    alert(t(ITEM.LINK_COPIED));
   }
 </script>
 
@@ -113,26 +115,26 @@
       </a>
       <button
         class="block cursor-pointer"
-        title={isFavorite ? 'Unfavorite' : 'Favorite'}
+        title={t(isFavorite ? ITEM.UNFAVORITE : ITEM.FAVORITE)}
         onclick={handleFavorite}
-        aria-label={isFavorite ? 'Unfavorite this item' : 'Favorite this item'}
+        aria-label={t(isFavorite ? ITEM.UNFAVORITE : ITEM.FAVORITE)}
       >
         {#if isFavorite}
           <i class="bi bi-heart-fill"></i>
-          <span class="sr-only">Unfavorite this item</span>
+          <span class="sr-only">{t(ITEM.UNFAVORITE)}</span>
         {:else}
           <i class="bi bi-heart"></i>
-          <span class="sr-only">Favorite this item</span>
+          <span class="sr-only">{t(ITEM.FAVORITE)}</span>
         {/if}
       </button>
       <button
         class="block cursor-pointer text-2xl"
-        title="Copy link to clipboard"
+        title={t(ITEM.COPY_LINK)}
         onclick={() => copyToClipboard(wikiUrl)}
-        aria-label="Copy link to clipboard"
+        aria-label={t(ITEM.COPY_LINK)}
       >
         <i class="bi bi-link-45deg"></i>
-        <span class="sr-only">Copy link to clipboard</span>
+        <span class="sr-only">{t(ITEM.COPY_LINK)}</span>
       </button>
     </div>
     <p>

@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
 
+  import { COMMON, HEADER, SIDEBAR, t } from '$lib/i18n/translations.svelte';
+
   import { localStorageLanguageKey, localStoragePrefix } from './constants';
   import { gitHubRepoUrl, wikipediaUrl } from './constants';
   import { type Language, languageMap } from './types';
-  import { SIDEBAR, t } from '$lib/i18n/translations.svelte';
 
   type Props = {
     isOpen: boolean;
@@ -65,7 +66,7 @@
       <button
         class="cursor-pointer"
         onclick={() => (isOpen = !isOpen)}
-        aria-label="Toggle mobile sidebar"
+        aria-label={t(COMMON.TOGGLE_MENU)}
       >
         <i class="bi bi-x-lg text-3xl"></i>
       </button>
@@ -75,7 +76,7 @@
       <button
         class="cursor-pointer"
         onclick={() => (isLanguageMenuOpen = !isLanguageMenuOpen)}
-        aria-label="Change language"
+        aria-label={t(COMMON.CHANGE_LANGUAGE)}
         aria-expanded={isLanguageMenuOpen}
         aria-controls="language-menu-sidebar"
       >
@@ -107,9 +108,9 @@
     <li class="w-full px-5 py-5 text-xl">
       <a
         href={gitHubRepoUrl}
-        title="GitHub repository"
+        title={t(HEADER.GITHUB_REPOSITORY)}
         target="_blank"
-        aria-label="GitHub repository"
+        aria-label={t(HEADER.GITHUB_REPOSITORY)}
         rel="noopener noreferrer"
       >
         <i class="bi bi-github" aria-hidden="true"></i>
@@ -142,7 +143,7 @@
         class="block w-full cursor-pointer py-3 hover:bg-white/10"
         onclick={() => (isLanguageMenuOpen = false)}
         tabindex="0"
-        aria-label="Close language menu"
+        aria-label={t(SIDEBAR.CLOSE_LANGUAGE_MENU)}
       >
         <i class="bi bi-x-lg text-3xl"></i>
       </button>

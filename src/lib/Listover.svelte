@@ -2,8 +2,8 @@
   import type { Writable } from 'svelte/store';
 
   import ListoverItem from './ListoverItem.svelte';
-  import type { WikiList } from './types';
   import { HEADER, t } from './i18n/translations.svelte';
+  import type { WikiList } from './types';
 
   type Props = {
     dialogTitle: string;
@@ -36,9 +36,7 @@
       : undefined;
 
   let clearAllItems: () => void = () => {
-    const confirmation = confirm(
-      'Are you sure you want to remove all items from this list?'
-    );
+    const confirmation = confirm(t(HEADER.CLEAR_ALL_CONFIRM));
 
     if (localStorageKey && confirmation) {
       localStorage.removeItem(localStorageKey);
@@ -74,7 +72,7 @@
       <h2 class="mb-4 block text-3xl font-bold">{dialogTitle}</h2>
       <button
         class="block cursor-pointer text-2xl"
-        aria-label="Close dialog"
+        aria-label={t(HEADER.CLOSE_DIALOG)}
         onclick={() => dialog?.close()}
       >
         <i class="bi bi-x-lg"></i>
@@ -86,7 +84,7 @@
         <input
           bind:this={inputRef}
           type="text"
-          placeholder={t(HEADER.SEARCH) + "..."}
+          placeholder={t(HEADER.SEARCH) + '...'}
           class="w-full border-[1px] border-solid border-[#444] bg-[#333] p-2 outline-0 focus:border-gray-500"
           bind:value={query}
         />
@@ -94,9 +92,9 @@
         {#if query}
           <button
             class="absolute top-1/2 right-2 flex h-10 w-10 -translate-y-1/2 transform cursor-pointer items-center justify-center hover:bg-gray-300/30"
-            title="Clear query"
+            title={t(HEADER.CLEAR_SEARCH)}
             onclick={clearQuery}
-            aria-label="Clear the search query"
+            aria-label={t(HEADER.CLEAR_SEARCH)}
           >
             <i class="bi bi-x-lg block"></i>
           </button>
@@ -105,9 +103,9 @@
 
       <button
         class="flex h-10 w-10 cursor-pointer items-center justify-center border border-red-700 bg-red-500"
-        title="Clear all items"
+        title={t(HEADER.CLEAR_ALL_ITEMS)}
         onclick={clearAllItems}
-        aria-label="Remove all items from this list"
+        aria-label={t(HEADER.CLEAR_ALL_ITEMS)}
       >
         <i class="bi bi-trash-fill block"></i>
       </button>

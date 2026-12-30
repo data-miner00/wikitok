@@ -16,7 +16,7 @@ import SV from './translations/sv';
 import PL from './translations/pl';
 import ID from './translations/id';
 
-export { SIDEBAR, HEADER } from './translations/keys';
+export { COMMON, SIDEBAR, HEADER, ITEM } from './translations/keys';
 
 export type Translations = {
 	[key: string]: string;
