@@ -79,7 +79,7 @@
   <div>
     <a
       href="/"
-      class="text-2xl font-semibold tracking-wider uppercase"
+      class="logo text-2xl font-semibold tracking-wider uppercase"
       title={t(COMMON.HOME)}>Wikitok</a
     >
     <span>{currentLanguage}</span>
@@ -170,47 +170,50 @@
             </ul>
           {/if}
         </li>
-        <li class="relative">
-          <button
-            class="cursor-pointer outline-0"
-            title={t(HEADER.SETTINGS)}
-            aria-label={t(HEADER.SETTINGS)}
-            onclick={() => (isSettingsExpanded = !isSettingsExpanded)}
-          >
-            <i class="bi bi-gear" aria-hidden="true"></i>
-            <span class="sr-only">{t(HEADER.SETTINGS)}</span>
-          </button>
-
-          {#if isSettingsExpanded}
-            <ul
-              transition:fly={{ y: -10, duration: 200, easing: circIn }}
-              id="settings-menu"
-              class="absolute right-0 -bottom-24 overflow-hidden rounded bg-white/20 text-lg shadow-md"
-              aria-labelledby="settings-toggle"
+        <!-- I am thinking of removing this -->
+        {#if false}
+          <li class="relative">
+            <button
+              class="cursor-pointer outline-0"
+              title={t(HEADER.SETTINGS)}
+              aria-label={t(HEADER.SETTINGS)}
+              onclick={() => (isSettingsExpanded = !isSettingsExpanded)}
             >
-              <li>
-                <button
-                  class="block w-40 cursor-pointer px-2 py-1 hover:bg-black/40"
-                  onclick={clearHistory}
-                  tabindex="0"
-                >
-                  <i class="bi bi-clock-history"></i>
-                  <span>{t(HEADER.CLEAR_HISTORY)}</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  class="block w-full cursor-pointer px-2 py-1 hover:bg-black/40"
-                  onclick={clearFavorites}
-                  tabindex="0"
-                >
-                  <i class="bi bi-heartbreak"></i>
-                  <span>{t(HEADER.CLEAR_FAVORITE)}</span>
-                </button>
-              </li>
-            </ul>
-          {/if}
-        </li>
+              <i class="bi bi-gear" aria-hidden="true"></i>
+              <span class="sr-only">{t(HEADER.SETTINGS)}</span>
+            </button>
+
+            {#if isSettingsExpanded}
+              <ul
+                transition:fly={{ y: -10, duration: 200, easing: circIn }}
+                id="settings-menu"
+                class="absolute right-0 -bottom-24 overflow-hidden rounded bg-white/20 text-lg shadow-md"
+                aria-labelledby="settings-toggle"
+              >
+                <li>
+                  <button
+                    class="block w-40 cursor-pointer px-2 py-1 hover:bg-black/40"
+                    onclick={clearHistory}
+                    tabindex="0"
+                  >
+                    <i class="bi bi-clock-history"></i>
+                    <span>{t(HEADER.CLEAR_HISTORY)}</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="block w-full cursor-pointer px-2 py-1 hover:bg-black/40"
+                    onclick={clearFavorites}
+                    tabindex="0"
+                  >
+                    <i class="bi bi-heartbreak"></i>
+                    <span>{t(HEADER.CLEAR_FAVORITE)}</span>
+                  </button>
+                </li>
+              </ul>
+            {/if}
+          </li>
+        {/if}
       </ul>
     {/if}
 
