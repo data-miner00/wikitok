@@ -3,6 +3,7 @@
 
   import ListoverItem from './ListoverItem.svelte';
   import type { WikiList } from './types';
+  import { HEADER, t } from './i18n/translations.svelte';
 
   type Props = {
     dialogTitle: string;
@@ -85,7 +86,7 @@
         <input
           bind:this={inputRef}
           type="text"
-          placeholder="Search..."
+          placeholder={t(HEADER.SEARCH) + "..."}
           class="w-full border-[1px] border-solid border-[#444] bg-[#333] p-2 outline-0 focus:border-gray-500"
           bind:value={query}
         />
@@ -125,7 +126,7 @@
         />
       </li>
     {:else}
-      <li class="text-xl">There are no items in the list.</li>
+      <li class="text-xl">{t(HEADER.NO_ITEM_IN_LIST)}</li>
     {/each}
   </ul>
 </dialog>

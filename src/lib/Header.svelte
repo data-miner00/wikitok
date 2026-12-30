@@ -12,6 +12,7 @@
     wikipediaUrl,
   } from './constants';
   import { type Language, languageMap } from './types';
+  import { HEADER, t } from './i18n/translations.svelte';
 
   type Props = {
     currentLanguage: Language;
@@ -112,7 +113,7 @@
             rel="noopener noreferrer"
           >
             <i class="bi bi-github" aria-hidden="true"></i>
-            <span class="sr-only">GitHub repository</span>
+            <span class="sr-only">{t(HEADER.GITHUB_REPOSITORY)}</span>
           </a>
         </li>
         <li>
@@ -123,7 +124,7 @@
             onclick={() => (isFavoriteDialogOpen = !isFavoriteDialogOpen)}
           >
             <i class="bi bi-heart" aria-hidden="true"></i>
-            <span class="sr-only">Favorites</span>
+            <span class="sr-only">{t(HEADER.FAVORITE)}</span>
           </button>
         </li>
         <li>
@@ -134,7 +135,7 @@
             onclick={() => (isHistoryDialogOpen = !isHistoryDialogOpen)}
           >
             <i class="bi bi-clock" aria-hidden="true"></i>
-            <span class="sr-only">Past visits</span>
+            <span class="sr-only">{t(HEADER.PAST_VISITS)}</span>
           </button>
         </li>
         <li class="relative">
@@ -177,7 +178,7 @@
             onclick={() => (isSettingsExpanded = !isSettingsExpanded)}
           >
             <i class="bi bi-gear" aria-hidden="true"></i>
-            <span class="sr-only">Settings</span>
+            <span class="sr-only">{t(HEADER.SETTINGS)}</span>
           </button>
 
           {#if isSettingsExpanded}
@@ -194,7 +195,7 @@
                   tabindex="0"
                 >
                   <i class="bi bi-clock-history"></i>
-                  <span> Clear history </span>
+                  <span>{t(HEADER.CLEAR_HISTORY)}</span>
                 </button>
               </li>
               <li>
@@ -204,7 +205,7 @@
                   tabindex="0"
                 >
                   <i class="bi bi-heartbreak"></i>
-                  <span> Clear favorites </span>
+                  <span>{t(HEADER.CLEAR_FAVORITE)}</span>
                 </button>
               </li>
             </ul>

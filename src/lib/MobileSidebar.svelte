@@ -4,6 +4,7 @@
   import { localStorageLanguageKey, localStoragePrefix } from './constants';
   import { gitHubRepoUrl, wikipediaUrl } from './constants';
   import { type Language, languageMap } from './types';
+  import { SIDEBAR, t } from '$lib/i18n/translations.svelte';
 
   type Props = {
     isOpen: boolean;
@@ -80,7 +81,7 @@
       >
         <i class="bi bi-translate" aria-hidden="true"></i>
 
-        <span>Language</span>
+        <span>{t(SIDEBAR.LANGUAGE)}</span>
       </button>
     </li>
     <li class="w-full px-5 py-5 text-xl">
@@ -90,7 +91,7 @@
       >
         <i class="bi bi-heart" aria-hidden="true"></i>
 
-        <span>Favorite</span>
+        <span>{t(SIDEBAR.FAVORITE)}</span>
       </button>
     </li>
     <li class="w-full px-5 py-5 text-xl">
@@ -100,7 +101,7 @@
       >
         <i class="bi bi-clock" aria-hidden="true"></i>
 
-        <span>History</span>
+        <span>{t(SIDEBAR.HISTORY)}</span>
       </button>
     </li>
     <li class="w-full px-5 py-5 text-xl">
