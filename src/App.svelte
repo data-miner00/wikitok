@@ -20,7 +20,6 @@
   } from './lib/stores';
   import type { Language, WikiList } from './lib/types';
   import Home from './lib/views/Home.svelte';
-  import { locale } from '$lib/i18n/translations.svelte';
 
   let language =
     (localStorage.getItem(
@@ -74,9 +73,6 @@
     filteredFavoriteList.subscribe((value) => {
       storedFavorites = value;
     });
-
-    //@ts-ignore
-    locale.current = language;
   });
 </script>
 

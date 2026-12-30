@@ -1,4 +1,5 @@
-import type { Language } from '$lib/types'
+import { localStorageLanguageKey, localStoragePrefix } from '$lib/constants';
+import type { Language } from '$lib/types';
 
 import EN from './translations/en';
 import ZH from './translations/zh';
@@ -47,7 +48,10 @@ export function getTranslation(locale: keyof I18n, key: string): string {
 }
 
 export let locale = $state<{ current: keyof I18n }>({
-	current: (localStorage.locale as keyof I18n) || 'en'
+	current:
+		(localStorage.getItem(
+			localStoragePrefix + localStorageLanguageKey
+		) as Language) || 'en',
 });
 
 export const t = (key: string, vars = {}) => {
