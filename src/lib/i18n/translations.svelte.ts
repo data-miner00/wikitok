@@ -43,8 +43,7 @@ const translations: I18n = {
 };
 
 export function getTranslation(locale: keyof I18n, key: string): string {
-	const localeTranslations = translations[locale];
-	return localeTranslations[key] || key;
+	return translations[locale]?.[key] ?? EN[key] ?? key;
 }
 
 export let locale = $state<{ current: keyof I18n }>({
