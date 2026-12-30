@@ -26,7 +26,7 @@ export const HEADER = {
   CLEAR_HISTORY: 'header.clear_history',
   CLEAR_FAVORITE: 'header.clear_favorite',
   SETTINGS: 'header.settings',
-}
+};
 
 export const ITEM = {
   FAVORITE: 'item.favorite',

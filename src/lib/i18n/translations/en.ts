@@ -1,17 +1,17 @@
-import { COMMON, SIDEBAR, HEADER, ITEM } from './keys';
+import { COMMON, HEADER, ITEM, SIDEBAR } from './keys';
 
 import type { Translations } from '../translations.svelte';
 
 export const EN: Translations = {
-	[COMMON.ERROR]: 'Something went wrong. Please refresh the web page.',
-	[COMMON.HOME]: 'Home',
-	[COMMON.CHANGE_LANGUAGE]: 'Change language',
-	[COMMON.TOGGLE_MENU]: 'Toggle menu',
+  [COMMON.ERROR]: 'Something went wrong. Please refresh the web page.',
+  [COMMON.HOME]: 'Home',
+  [COMMON.CHANGE_LANGUAGE]: 'Change language',
+  [COMMON.TOGGLE_MENU]: 'Toggle menu',
 
-	[SIDEBAR.LANGUAGE]: 'Language',
-	[SIDEBAR.FAVORITE]: 'Favorites',
-	[SIDEBAR.HISTORY]: 'History',
-	[SIDEBAR.CLOSE_LANGUAGE_MENU]: 'Close language menu',
+  [SIDEBAR.LANGUAGE]: 'Language',
+  [SIDEBAR.FAVORITE]: 'Favorites',
+  [SIDEBAR.HISTORY]: 'History',
+  [SIDEBAR.CLOSE_LANGUAGE_MENU]: 'Close language menu',
 
   [HEADER.SEARCH]: 'Search',
   [HEADER.GITHUB_REPOSITORY]: 'GitHub repository',
