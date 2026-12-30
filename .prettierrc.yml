@@ -11,6 +11,7 @@ importOrderParserPlugins:
   - 'decorators-legacy'
 importOrder:
   - <THIRD_PARTY_MODULES>
+  - '^\$lib/(.*)$'
   - '^\./(.*)$'
   - '^\.\./(.*)$'
 importOrderSeparation: true
