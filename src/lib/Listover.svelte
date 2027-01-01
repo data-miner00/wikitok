@@ -10,8 +10,8 @@
     isOpen: boolean;
     wikiList: WikiList;
     queryStore: Writable<string>;
-    enableRemove?: boolean;
-    localStorageKey?: string;
+    onRemove?: (url: string) => void;
+    onClear: () => void;
   };
 
   let {
@@ -19,29 +19,16 @@
     wikiList,
     dialogTitle,
     queryStore,
-    enableRemove,
-    localStorageKey,
+    onRemove,
+    onClear,
   }: Props = $props();
 
   let dialog = $state<HTMLDialogElement | null>(null);
   let query = $state<string>('');
   let inputRef: HTMLInputElement;
 
-  let onXClick: ((id: string) => void) | undefined =
-    enableRemove && localStorageKey
-      ? (id: string) => {
-          wikiList = wikiList.filter((item) => item.url !== id);
-          localStorage.setItem(localStorageKey, JSON.stringify(wikiList));
-        }
-      : undefined;
-
   let clearAllItems: () => void = () => {
-    const confirmation = confirm(t(HEADER.CLEAR_ALL_CONFIRM));
-
-    if (localStorageKey && confirmation) {
-      localStorage.removeItem(localStorageKey);
-      wikiList = [];
-    }
+    if (confirm(t(HEADER.CLEAR_ALL_CONFIRM))) onClear();
   };
 
   let clearQuery = () => {
@@ -120,7 +107,7 @@
           imageUrl={item.smallThumbnail}
           title={item.title}
           excerpt={item.extract}
-          {onXClick}
+          onXClick={onRemove}
         />
       </li>
     {:else}

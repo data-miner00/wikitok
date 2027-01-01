@@ -9,16 +9,17 @@
   import type { RandomPageResponse } from './lib/Wikipedia/types';
   import {
     batchLoadingCount,
-    localStorageFavoriteKey,
-    localStorageHistoryKey,
     localStorageLanguageKey,
     localStoragePrefix,
   } from './lib/constants';
   import {
+    clearFavoriteList,
+    clearHistoryList,
     favoriteQuery,
     filteredFavoriteList,
     filteredHistoryList,
     historyQuery,
+    removeFavorite,
   } from './lib/stores';
   import type { Language, WikiList } from './lib/types';
   import Home from './lib/views/Home.svelte';
@@ -36,14 +37,6 @@
   let isFavoriteDialogOpen = $state(false);
   let isHistoryDialogOpen = $state(false);
   let isMobileSidebarOpen = $state(false);
-
-  function clearStoredHistoryFn() {
-    storedHistory = [];
-  }
-
-  function clearStoredFavoritesFn() {
-    storedFavorites = [];
-  }
 
   async function execute() {
     const tasks: Promise<Response>[] = [];
@@ -89,8 +82,6 @@
   bind:isFavoriteDialogOpen
   bind:isHistoryDialogOpen
   bind:isMobileSidebarOpen
-  {clearStoredFavoritesFn}
-  {clearStoredHistoryFn}
 />
 
 {#await execute()}
@@ -114,8 +105,8 @@
   bind:isOpen={isFavoriteDialogOpen}
   wikiList={storedFavorites}
   queryStore={favoriteQuery}
-  enableRemove
-  localStorageKey={localStoragePrefix + localStorageFavoriteKey}
+  onRemove={removeFavorite}
+  onClear={clearFavoriteList}
 />
 
 <Listover
@@ -123,7 +114,7 @@
   bind:isOpen={isHistoryDialogOpen}
   wikiList={storedHistory}
   queryStore={historyQuery}
-  localStorageKey={localStoragePrefix + localStorageHistoryKey}
+  onClear={clearHistoryList}
 />
 
 <style>

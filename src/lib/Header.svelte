@@ -5,13 +5,12 @@
 
   import {
     gitHubRepoUrl,
-    localStorageFavoriteKey,
-    localStorageHistoryKey,
     localStorageLanguageKey,
     localStoragePrefix,
     wikipediaUrl,
   } from './constants';
   import { COMMON, HEADER, t } from './i18n/translations.svelte';
+  import { clearFavoriteList, clearHistoryList } from './stores';
   import { type Language, languageMap } from './types';
 
   type Props = {
@@ -19,8 +18,6 @@
     isHistoryDialogOpen: boolean;
     isFavoriteDialogOpen: boolean;
     isMobileSidebarOpen: boolean;
-    clearStoredHistoryFn: Function;
-    clearStoredFavoritesFn: Function;
   };
 
   let {
@@ -28,8 +25,6 @@
     isFavoriteDialogOpen = $bindable(),
     isHistoryDialogOpen = $bindable(),
     isMobileSidebarOpen = $bindable(),
-    clearStoredFavoritesFn,
-    clearStoredHistoryFn,
   }: Props = $props();
 
   function changeLanguage(language: Language) {
@@ -41,15 +36,13 @@
   }
 
   function clearHistory() {
-    localStorage.removeItem(localStoragePrefix + localStorageHistoryKey);
+    clearHistoryList();
     isSettingsExpanded = false;
-    clearStoredHistoryFn();
   }
 
   function clearFavorites() {
-    localStorage.removeItem(localStoragePrefix + localStorageFavoriteKey);
+    clearFavoriteList();
     isSettingsExpanded = false;
-    clearStoredFavoritesFn();
   }
 
   let isLanguageMenuOpen = $state(false);

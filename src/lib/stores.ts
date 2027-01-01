@@ -45,3 +45,24 @@ export const filteredFavoriteList = derived(
         x.extract.toLowerCase().includes($favoriteQuery.toLowerCase())
     )
 );
+
+export function removeFavorite(url: string) {
+  favoriteList.update((value) => {
+    const updatedList = value.filter((x) => x.url !== url);
+    localStorage.setItem(
+      localStoragePrefix + localStorageFavoriteKey,
+      JSON.stringify(updatedList)
+    );
+    return updatedList;
+  });
+}
+
+export function clearFavoriteList() {
+  localStorage.removeItem(localStoragePrefix + localStorageFavoriteKey);
+  favoriteList.set([]);
+}
+
+export function clearHistoryList() {
+  localStorage.removeItem(localStoragePrefix + localStorageHistoryKey);
+  historyList.set([]);
+}
