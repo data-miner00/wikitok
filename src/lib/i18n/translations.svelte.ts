@@ -1,20 +1,20 @@
 import { localStorageLanguageKey, localStoragePrefix } from '$lib/constants';
 import type { Language } from '$lib/types';
 
-import DE from './translations/de';
-import EN from './translations/en';
-import ES from './translations/es';
-import FR from './translations/fr';
-import ID from './translations/id';
-import IT from './translations/it';
-import JA from './translations/ja';
-import KO from './translations/ko';
-import MS from './translations/ms';
-import PL from './translations/pl';
-import PT from './translations/pt';
-import RU from './translations/ru';
-import SV from './translations/sv';
-import ZH from './translations/zh';
+import DE from './translations/de.json';
+import EN from './translations/en.json';
+import ES from './translations/es.json';
+import FR from './translations/fr.json';
+import ID from './translations/id.json';
+import IT from './translations/it.json';
+import JA from './translations/ja.json';
+import KO from './translations/ko.json';
+import MS from './translations/ms.json';
+import PL from './translations/pl.json';
+import PT from './translations/pt.json';
+import RU from './translations/ru.json';
+import SV from './translations/sv.json';
+import ZH from './translations/zh.json';
 
 export { COMMON, SIDEBAR, HEADER, ITEM } from './translations/keys';
 
@@ -44,7 +44,7 @@ const translations: I18n = {
 };
 
 export function getTranslation(locale: keyof I18n, key: string): string {
-  return translations[locale]?.[key] ?? EN[key] ?? key;
+  return translations[locale]?.[key] ?? translations.en[key] ?? key;
 }
 
 export let locale = $state<{ current: keyof I18n }>({
